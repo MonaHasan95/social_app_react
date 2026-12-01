@@ -1,14 +1,16 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import axios from 'axios';
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import z, { object, refine } from 'zod';
+import { userData } from '../../Context/UserDataContainer';
 
 export default function Login() {
   let [apiErrorMessage, setapiErrorMessage] = useState(null);
   let navigate = useNavigate();
   let [apiCalled, setapiCalled] = useState(false);
+  let{tokens, setTokens} = useContext(userData);
 
   let schema = z.object({
     email: z.email("Invalid email"),
@@ -34,8 +36,9 @@ export default function Login() {
     axios.post("https://route-posts.routemisr.com/users/signin", values)
     .then((response)=>{
       setapiCalled(false);
-      console.log(response);
       if(response.data.success == true){
+        localStorage.setItem("userToken", response.data.data.token);
+        setTokens(response.data.data.token);
         navigate('/');
       }
     })
