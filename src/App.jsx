@@ -7,7 +7,7 @@ import NotFound from './components/NotFound/NotFound';
 import Profile from './components/Profile/Profile';
 import Login from './components/Login/Login';
 import Register from './components/Register/Register';
-import { DataProvider } from './Context/Counter';
+import { UserDataContainer } from './Context/UserDataContainer';
 
 function App() {
   let routerMap = createBrowserRouter([
@@ -21,9 +21,9 @@ function App() {
   ]);
   return (
     <>
-    <DataProvider>
-      <RouterProvider router={routerMap}></RouterProvider>
-    </DataProvider>
+      <UserDataContainer>
+        <RouterProvider router={routerMap}></RouterProvider>
+      </UserDataContainer>
     </>
   )
 }
