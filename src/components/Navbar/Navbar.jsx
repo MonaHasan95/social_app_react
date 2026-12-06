@@ -32,15 +32,6 @@ export default function Navbar() {
                 </div>
                 <ul className="p-2 text-sm text-body font-medium" aria-labelledby="user-menu-button">
                   <li>
-                    <NavLink to="" className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Dashboard</NavLink>
-                  </li>
-                  <li>
-                    <NavLink to="" className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Settings</NavLink>
-                  </li>
-                  <li>
-                    <NavLink to="" className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Earnings</NavLink>
-                  </li>
-                  <li>
                     <NavLink onClick={()=> clearTokens()} to="login" className="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded">Sign out</NavLink>
                   </li>
                 </ul>
